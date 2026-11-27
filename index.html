@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="neon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Wolibak: современная змейка в браузере">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Wolibak</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <section id="screen-menu" class="screen screen-center">
+      <p class="eyebrow">браузерная змейка</p>
+      <h1>Wolibak</h1>
+      <p class="tagline">Неоновая сетка, быстрые решения и отдельный рекорд для каждого режима.</p>
+      <div class="menu-actions">
+        <button type="button" class="btn btn-primary" id="btn-play">Играть</button>
+        <button type="button" class="btn" id="btn-settings">Настройки</button>
+        <button type="button" class="btn" id="btn-help">Как играть</button>
+      </div>
+      <p class="hint">Enter — начать</p>
+    </section>
+
+    <section id="screen-settings" class="screen screen-scroll" hidden>
+      <div class="sheet">
+        <p class="eyebrow">Wolibak</p>
+        <h2>Настройки</h2>
+
+        <fieldset>
+          <legend>Сложность</legend>
+          <div class="segment" role="radiogroup" aria-label="Сложность">
+            <button type="button" role="radio" data-setting="difficulty" data-value="easy" aria-checked="false">Лёгкая</button>
+            <button type="button" role="radio" data-setting="difficulty" data-value="medium" aria-checked="false">Средняя</button>
+            <button type="button" role="radio" data-setting="difficulty" data-value="hard" aria-checked="false">Сложная</button>
+          </div>
+          <p class="hint">Шаг: 180 мс, 120 мс или 70 мс. Каждые 50 очков немного быстрее, но не быстрее 50 мс.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Размер поля</legend>
+          <div class="segment" role="radiogroup" aria-label="Размер поля">
+            <button type="button" role="radio" data-setting="grid" data-value="15" aria-checked="false">Маленькое 15×15</button>
+            <button type="button" role="radio" data-setting="grid" data-value="20" aria-checked="false">Среднее 20×20</button>
+            <button type="button" role="radio" data-setting="grid" data-value="25" aria-checked="false">Большое 25×25</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Режим стен</legend>
+          <div class="segment two" role="radiogroup" aria-label="Режим стен">
+            <button type="button" role="radio" data-setting="walls" data-value="walls" aria-checked="false">Со стенами</button>
+            <button type="button" role="radio" data-setting="walls" data-value="wrap" aria-checked="false">Без стен</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Звук</legend>
+          <button type="button" class="btn" id="btn-sound" aria-pressed="true">Звук: вкл</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Тема</legend>
+          <div class="segment" role="radiogroup" aria-label="Тема">
+            <button type="button" role="radio" data-setting="theme" data-value="neon" aria-checked="false">Неон</button>
+            <button type="button" role="radio" data-setting="theme" data-value="classic" aria-checked="false">Классика</button>
+            <button type="button" role="radio" data-setting="theme" data-value="light" aria-checked="false">Светлая</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Цвет змейки</legend>
+          <div class="swatches" role="radiogroup" aria-label="Цвет змейки">
+            <button type="button" class="swatch" role="radio" data-setting="snakeColor" data-value="#3dff9a" aria-label="Зелёный" aria-checked="false"></button>
+            <button type="button" class="swatch" role="radio" data-setting="snakeColor" data-value="#2ee6d6" aria-label="Бирюзовый" aria-checked="false"></button>
+            <button type="button" class="swatch" role="radio" data-setting="snakeColor" data-value="#ffc857" aria-label="Янтарный" aria-checked="false"></button>
+            <button type="button" class="swatch" role="radio" data-setting="snakeColor" data-value="#ff6b9d" aria-label="Розовый" aria-checked="false"></button>
+            <button type="button" class="swatch" role="radio" data-setting="snakeColor" data-value="#b388ff" aria-label="Лавандовый" aria-checked="false"></button>
+          </div>
+        </fieldset>
+
+        <p id="combo-record" class="record-line"></p>
+        <button type="button" class="btn btn-danger" id="btn-reset-score">Сбросить рекорд</button>
+        <p id="settings-status" class="hint" role="status"></p>
+        <button type="button" class="btn" id="btn-settings-back">В меню</button>
+      </div>
+    </section>
+
+    <section id="screen-help" class="screen screen-scroll" hidden>
+      <div class="sheet">
+        <p class="eyebrow">Wolibak</p>
+        <h2>Как играть</h2>
+        <ul class="help-list">
+          <li>Змейка ходит по клеткам. Стрелки или W A S D задают направление. Разворот на 180° за один шаг не сработает.</li>
+          <li>На телефоне проведите пальцем по полю или нажмите экранные стрелки. Они видны только на сенсорных экранах.</li>
+          <li>Пробел или P ставят игру на паузу. Enter начинает партию, а на паузе продолжает её.</li>
+          <li>Еда появляется на свободной клетке: +10 очков и змейка растёт. Каждые 50 очков шаг чуть ускоряется, нижний предел — 50 мс.</li>
+          <li>Проигрыш — столкновение с собой. В режиме «Со стенами» удар о край тоже заканчивает игру. В режиме «Без стен» змейка выходит с противоположной стороны.</li>
+          <li>Рекорд хранится отдельно для каждой пары «сложность + режим стен» в этом браузере.</li>
+          <li>Если вкладка становится неактивной, партия ставится на паузу.</li>
+        </ul>
+        <button type="button" class="btn" id="btn-help-back">В меню</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen" hidden>
+      <div class="hud" id="hud">
+        <p class="hud-brand">Wolibak</p>
+        <p class="hud-stat hud-score">Счёт <strong id="score">0</strong></p>
+        <p class="hud-stat hud-best">Рекорд <strong id="best">0</strong></p>
+        <button type="button" class="btn btn-compact" id="btn-pause">Пауза</button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="board" width="600" height="600" aria-label="Игровое поле Wolibak"></canvas>
+      </div>
+      <div class="pad" id="touch-controls" hidden>
+        <button type="button" data-dir="up" aria-label="Вверх">↑</button>
+        <button type="button" data-dir="left" aria-label="Влево">←</button>
+        <button type="button" data-dir="down" aria-label="Вниз">↓</button>
+        <button type="button" data-dir="right" aria-label="Вправо">→</button>
+      </div>
+
+      <div class="overlay" id="overlay-pause" hidden>
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="eyebrow">Wolibak</p>
+          <h2 id="pause-title">Пауза</h2>
+          <button type="button" class="btn btn-primary" id="btn-resume">Продолжить</button>
+          <button type="button" class="btn" id="btn-restart">Заново</button>
+          <button type="button" class="btn" id="btn-pause-menu">В меню</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-over" hidden>
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="over-title">
+          <p class="eyebrow">Wolibak</p>
+          <h2 id="over-title">Game Over</h2>
+          <p id="new-record" class="new-record" hidden>Новый рекорд</p>
+          <p class="final-score" id="final-score">0</p>
+          <p class="hint">Рекорд <strong id="final-best">0</strong></p>
+          <button type="button" class="btn btn-primary" id="btn-again">Играть снова</button>
+          <button type="button" class="btn" id="btn-over-menu">В меню</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
